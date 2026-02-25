@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-QSHC_EOffice-5d150b56-c5a2-4512-a0f3-3f2721368123</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ASP.NET Core & EF Core -->
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.2" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
+    
+    <!-- Validation -->
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    
+    <!-- Mapping - AutoMapper 13+ includes DI extensions -->
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    
+    <!-- Logging -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="7.0.1" />
+    
+    <!-- PDF & Excel -->
+    <PackageReference Include="QuestPDF" Version="2024.12.2" />
+    <PackageReference Include="EPPlus" Version="7.5.2" />
+    
+    <!-- HTTP Client for External Auth -->
+  </ItemGroup>
+
+  <!-- Tailwind CSS Build Target -->
+  <Target Name="CheckNpmInstall" BeforeTargets="BuildTailwind">
+    <Exec Command="npm --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="NpmExitCode" />
+    </Exec>
+    <Message Condition="'$(NpmExitCode)' != '0'" Text="NPM is not installed. Please install Node.js to build Tailwind CSS." Importance="high" />
+  </Target>
+
+  <Target Name="NpmInstall" BeforeTargets="BuildTailwind" Condition="!Exists('node_modules')">
+    <Message Text="Installing npm packages..." Importance="high" />
+    <Exec Command="npm install" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+  <Target Name="BuildTailwind" BeforeTargets="Build">
+    <Message Text="Building Tailwind CSS..." Importance="high" />
+    <Exec Command="npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/tailwind.css --minify" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+  <!-- Watch Tailwind in Development -->
+  <Target Name="WatchTailwind" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <Message Text="Tailwind CSS built successfully. Run 'npm run css:watch' for live reload." Importance="high" />
+  </Target>
+
+</Project>

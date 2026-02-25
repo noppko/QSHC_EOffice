@@ -1,0 +1,135 @@
+@model RoomLayoutIndexViewModel
+@{
+    ViewData["Title"] = "รูปแบบการจัดห้อง";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">รูปแบบการจัดห้อง</h1>
+                    <p class="text-sm text-gray-500">จัดการรูปแบบการจัดที่นั่งห้องประชุม</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <a asp-action="Create" class="btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span class="hidden sm:inline">เพิ่มรูปแบบ</span>
+                <span class="sm:hidden">เพิ่ม</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="card">
+        <div class="card-body">
+            <form method="get" class="flex flex-col sm:flex-row gap-4">
+                <div class="flex-1">
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-input" placeholder="ค้นหารหัส, ชื่อรูปแบบ...">
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="btn-primary">ค้นหา</button>
+                    <a asp-action="Index" class="btn-outline">ล้าง</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+        @foreach (var layout in Model.Layouts)
+        {
+            <div class="card card-hover">
+                <div class="card-body p-4">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center">
+                            @if (!string.IsNullOrEmpty(layout.IconPath))
+                            {
+                                <img src="@layout.IconPath" alt="@layout.LayoutName" class="w-8 h-8" />
+                            }
+                            else
+                            {
+                                <svg class="w-7 h-7 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                                </svg>
+                            }
+                        </div>
+                        <span class="@(layout.IsActive ? "badge-success" : "badge-gray")">
+                            @(layout.IsActive ? "ใช้งาน" : "ไม่ใช้งาน")
+                        </span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500">@layout.LayoutCode</p>
+                        <p class="font-semibold text-gray-900">@layout.LayoutName</p>
+                        @if (!string.IsNullOrEmpty(layout.LayoutNameEN))
+                        {
+                            <p class="text-sm text-gray-500">@layout.LayoutNameEN</p>
+                        }
+                    </div>
+                    
+                    <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span>@layout.CapacityPercentage% ความจุ</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>
+                            </svg>
+                            <span>ลำดับ @layout.DisplayOrder</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 pt-3 border-t border-gray-100">
+                        <a asp-action="Details" asp-route-id="@layout.Id" class="btn-outline btn-sm flex-1">ดู</a>
+                        <a asp-action="Edit" asp-route-id="@layout.Id" class="btn-outline btn-sm flex-1">แก้ไข</a>
+                        <a asp-action="Delete" asp-route-id="@layout.Id" class="btn-ghost btn-sm text-red-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Layouts.Any())
+    {
+        <div class="card">
+            <div class="empty-state">
+                <svg class="empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                </svg>
+                <p class="empty-state-title">ไม่พบรูปแบบการจัดห้อง</p>
+                <p class="empty-state-text">เริ่มต้นด้วยการเพิ่มรูปแบบใหม่</p>
+                <a asp-action="Create" class="btn-primary">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    เพิ่มรูปแบบ
+                </a>
+            </div>
+        </div>
+    }
+
+    <!-- FAB -->
+    <a asp-action="Create" class="fab bg-gradient-to-r from-pink-600 to-rose-600 text-white lg:hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+    </a>
+</div>

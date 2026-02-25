@@ -1,0 +1,23 @@
+{
+  "name": "qshc-eoffice",
+  "version": "1.0.0",
+  "description": "QSHC E-Office System",
+  "scripts": {
+    "css:build": "npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/tailwind.css --minify",
+    "css:watch": "npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/tailwind.css --watch",
+    "css:dev": "npx tailwindcss -i ./wwwroot/css/input.css -o ./wwwroot/css/tailwind.css",
+    "copy:alpine": "node -e \"const fs=require('fs');fs.mkdirSync('./wwwroot/lib/alpinejs',{recursive:true});fs.copyFileSync('./node_modules/@alpinejs/csp/dist/cdn.min.js','./wwwroot/lib/alpinejs/alpine.min.js');\"",
+    "postinstall": "npm run copy:alpine",
+    "build": "npm run copy:alpine && npm run css:build",
+    "dev": "npm run css:watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17",
+    "@tailwindcss/forms": "^0.5.9",
+    "@tailwindcss/typography": "^0.5.15"
+  },
+  "dependencies": {
+    "alpinejs": "^3.14.3",
+    "@alpinejs/csp": "^3.14.3"
+  }
+}

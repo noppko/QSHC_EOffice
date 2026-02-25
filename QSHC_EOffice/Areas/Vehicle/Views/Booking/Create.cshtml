@@ -1,0 +1,127 @@
+@model QSHC_EOffice.Application.DTOs.Vehicle.VehicleBookingFormViewModel
+@{
+    ViewData["Title"] = "จองรถ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">รายการจอง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">จองรถ</span>
+    </nav>
+    <h1 class="page-title">จองยานพาหนะ</h1>
+    <p class="page-subtitle">กรอกข้อมูลเพื่อจองรถ</p>
+</div>
+
+<div class="max-w-3xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลการจอง</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.VehicleId" class="form-label form-label-required">ยานพาหนะ</label>
+                        <select asp-for="CreateDto!.VehicleId" asp-items="Model.Vehicles" class="form-select">
+                            <option value="">-- เลือกรถ --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.VehicleId" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.DriverId" class="form-label">พนักงานขับรถ</label>
+                        <select asp-for="CreateDto!.DriverId" asp-items="Model.Drivers" class="form-select">
+                            <option value="">-- ไม่ระบุ / ขับเอง --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.TripPurposeId" class="form-label form-label-required">วัตถุประสงค์</label>
+                    <select asp-for="CreateDto!.TripPurposeId" asp-items="Model.TripPurposes" class="form-select">
+                        <option value="">-- เลือกวัตถุประสงค์ --</option>
+                    </select>
+                    <span asp-validation-for="CreateDto!.TripPurposeId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Destination" class="form-label form-label-required">จุดหมายปลายทาง</label>
+                    <input asp-for="CreateDto!.Destination" class="form-input" placeholder="ระบุจุดหมายปลายทาง" />
+                    <span asp-validation-for="CreateDto!.Destination" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.TripDescription" class="form-label form-label-required">รายละเอียดการเดินทาง</label>
+                    <textarea asp-for="CreateDto!.TripDescription" class="form-textarea" rows="2" placeholder="รายละเอียดงานหรือกิจกรรม"></textarea>
+                    <span asp-validation-for="CreateDto!.TripDescription" class="form-error"></span>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-medium text-gray-900 mb-3">วันเวลาเดินทาง</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.StartDate" class="form-label form-label-required">วันที่ไป</label>
+                            <input asp-for="CreateDto!.StartDate" type="date" class="form-input" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="CreateDto!.StartDate" class="form-error"></span>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.StartTime" class="form-label form-label-required">เวลาไป</label>
+                            <input asp-for="CreateDto!.StartTime" type="time" class="form-input" />
+                            <span asp-validation-for="CreateDto!.StartTime" class="form-error"></span>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.EndDate" class="form-label form-label-required">วันที่กลับ</label>
+                            <input asp-for="CreateDto!.EndDate" type="date" class="form-input" />
+                            <span asp-validation-for="CreateDto!.EndDate" class="form-error"></span>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.EndTime" class="form-label form-label-required">เวลากลับ</label>
+                            <input asp-for="CreateDto!.EndTime" type="time" class="form-input" />
+                            <span asp-validation-for="CreateDto!.EndTime" class="form-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.PassengerCount" class="form-label">จำนวนผู้โดยสาร</label>
+                        <input asp-for="CreateDto!.PassengerCount" type="number" class="form-input" min="1" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Department" class="form-label">หน่วยงาน</label>
+                        <input asp-for="CreateDto!.Department" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.PassengerList" class="form-label">รายชื่อผู้ร่วมเดินทาง</label>
+                    <textarea asp-for="CreateDto!.PassengerList" class="form-textarea" rows="2" placeholder="รายชื่อผู้ร่วมเดินทาง (ถ้ามี)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.ContactPhone" class="form-label">เบอร์โทรติดต่อ</label>
+                    <input asp-for="CreateDto!.ContactPhone" class="form-input" placeholder="เบอร์โทรศัพท์" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="CreateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึกการจอง
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

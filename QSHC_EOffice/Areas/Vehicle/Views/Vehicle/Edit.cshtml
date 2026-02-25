@@ -1,0 +1,129 @@
+@model QSHC_EOffice.Application.DTOs.Vehicle.VehicleFormViewModel
+@{
+    ViewData["Title"] = "แก้ไขยานพาหนะ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">ยานพาหนะ</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">แก้ไข</span>
+    </nav>
+    <h1 class="page-title">แก้ไขยานพาหนะ</h1>
+</div>
+
+<div class="max-w-2xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลยานพาหนะ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="UpdateDto!.Id" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.LicensePlate" class="form-label form-label-required">ทะเบียนรถ</label>
+                        <input asp-for="UpdateDto!.LicensePlate" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.LicensePlate" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.VehicleTypeId" class="form-label form-label-required">ประเภท</label>
+                        <select asp-for="UpdateDto!.VehicleTypeId" asp-items="Model.VehicleTypes" class="form-select">
+                            <option value="">-- เลือกประเภท --</option>
+                        </select>
+                        <span asp-validation-for="UpdateDto!.VehicleTypeId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.Brand" class="form-label form-label-required">ยี่ห้อ</label>
+                        <input asp-for="UpdateDto!.Brand" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.Brand" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.Model" class="form-label form-label-required">รุ่น</label>
+                        <input asp-for="UpdateDto!.Model" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.Model" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.Color" class="form-label">สี</label>
+                        <input asp-for="UpdateDto!.Color" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.Year" class="form-label">ปีรถ</label>
+                        <input asp-for="UpdateDto!.Year" type="number" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.SeatCapacity" class="form-label form-label-required">จำนวนที่นั่ง</label>
+                        <input asp-for="UpdateDto!.SeatCapacity" type="number" class="form-input" min="1" />
+                        <span asp-validation-for="UpdateDto!.SeatCapacity" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.FuelTypeId" class="form-label form-label-required">ประเภทเชื้อเพลิง</label>
+                        <select asp-for="UpdateDto!.FuelTypeId" asp-items="Model.FuelTypes" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="UpdateDto!.FuelTypeId" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.CurrentMileage" class="form-label">เลขไมล์ปัจจุบัน</label>
+                        <input asp-for="UpdateDto!.CurrentMileage" type="number" class="form-input" min="0" step="0.01" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.RegistrationExpiryDate" class="form-label">วันหมดอายุทะเบียน</label>
+                        <input asp-for="UpdateDto!.RegistrationExpiryDate" type="date" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.InsuranceExpiryDate" class="form-label">วันหมดอายุประกัน</label>
+                        <input asp-for="UpdateDto!.InsuranceExpiryDate" type="date" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.StatusId" class="form-label form-label-required">สถานะ</label>
+                    <select asp-for="UpdateDto!.StatusId" asp-items="Model.Statuses" class="form-select">
+                        <option value="">-- เลือกสถานะ --</option>
+                    </select>
+                    <span asp-validation-for="UpdateDto!.StatusId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="UpdateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="flex items-center cursor-pointer">
+                        <input asp-for="UpdateDto!.IsActive" type="checkbox" class="form-checkbox" />
+                        <span class="ml-2 text-sm text-gray-700">เปิดใช้งาน</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึกการแก้ไข
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

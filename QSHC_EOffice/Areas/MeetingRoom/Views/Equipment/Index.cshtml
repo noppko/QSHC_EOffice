@@ -1,0 +1,145 @@
+@model EquipmentIndexViewModel
+@{
+    ViewData["Title"] = "จัดการอุปกรณ์";
+}
+
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">จัดการอุปกรณ์</h1>
+                    <p class="text-sm text-gray-500">รายการอุปกรณ์สำหรับห้องประชุม</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <a asp-action="Create" class="btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span class="hidden sm:inline">เพิ่มอุปกรณ์</span>
+                <span class="sm:hidden">เพิ่ม</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Filters Card -->
+    <div class="card" x-data="{ showFilters: false }">
+        <div class="card-header flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                </svg>
+                <span class="font-medium">ตัวกรอง</span>
+            </div>
+            <button type="button" x-on:click="showFilters = !showFilters" class="lg:hidden btn-ghost btn-sm">
+                <span x-text="showFilters ? 'ซ่อน' : 'แสดง'"></span>
+            </button>
+        </div>
+        <div class="card-body" x-bind:class="{ 'hidden lg:block': !showFilters }">
+            <form method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="form-label">ค้นหา</label>
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-input" placeholder="รหัส, ชื่อ...">
+                </div>
+                <div>
+                    <label class="form-label">ประเภท</label>
+                    <select name="equipmentTypeId" asp-items="Model.EquipmentTypes" class="form-select">
+                        <option value="">-- ทั้งหมด --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">สถานะ</label>
+                    <select name="statusId" asp-items="Model.Statuses" class="form-select">
+                        <option value="">-- ทั้งหมด --</option>
+                    </select>
+                </div>
+                <div class="flex items-end gap-2">
+                    <button type="submit" class="btn-primary flex-1">ค้นหา</button>
+                    <a asp-action="Index" class="btn-outline">ล้าง</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
+        @foreach (var equipment in Model.Equipments)
+        {
+            <div class="card card-hover">
+                <div class="card-body p-4">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-100 to-teal-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <span class="@(equipment.IsActive ? "badge-success" : "badge-gray")">
+                            @equipment.StatusName
+                        </span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <p class="text-xs text-gray-500">@equipment.EquipmentCode</p>
+                        <p class="font-semibold text-gray-900 line-clamp-1">@equipment.EquipmentName</p>
+                        <p class="text-sm text-gray-500">@equipment.EquipmentTypeName</p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500">จำนวน:</span>
+                            <span class="font-medium text-gray-900">@equipment.AvailableQuantity/@equipment.TotalQuantity</span>
+                            @if (!string.IsNullOrEmpty(equipment.Unit))
+                            {
+                                <span class="text-gray-500">@equipment.Unit</span>
+                            }
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 pt-3 border-t border-gray-100">
+                        <a asp-action="Details" asp-route-id="@equipment.Id" class="btn-outline btn-sm flex-1">ดู</a>
+                        <a asp-action="Edit" asp-route-id="@equipment.Id" class="btn-outline btn-sm flex-1">แก้ไข</a>
+                        <a asp-action="Delete" asp-route-id="@equipment.Id" class="btn-ghost btn-sm text-red-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Equipments.Any())
+    {
+        <div class="card">
+            <div class="empty-state">
+                <svg class="empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                </svg>
+                <p class="empty-state-title">ไม่พบอุปกรณ์</p>
+                <p class="empty-state-text">เริ่มต้นด้วยการเพิ่มอุปกรณ์ใหม่</p>
+                <a asp-action="Create" class="btn-primary">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    เพิ่มอุปกรณ์
+                </a>
+            </div>
+        </div>
+    }
+
+    <!-- FAB -->
+    <a asp-action="Create" class="fab bg-gradient-to-r from-cyan-600 to-teal-600 text-white lg:hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+    </a>
+</div>

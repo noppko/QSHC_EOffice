@@ -1,0 +1,228 @@
+@model QSHC_EOffice.Application.DTOs.Document.DocumentDetailsViewModel
+@{
+    ViewData["Title"] = "รายละเอียดหนังสือรับ";
+    var doc = Model.Document;
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">หนังสือรับ</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">รายละเอียด</span>
+    </nav>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="page-title">@doc.DocumentNumber</h1>
+            <p class="page-subtitle">เลขที่อ้างอิง: @doc.ReferenceNumber</p>
+        </div>
+        <div class="flex gap-2">
+            @if (Model.CanEdit)
+            {
+                <a asp-action="Edit" asp-route-id="@doc.Id" class="btn-outline">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    แก้ไข
+                </a>
+            }
+            @if (Model.CanRoute)
+            {
+                <a asp-action="Route" asp-route-id="@doc.Id" class="btn-primary">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                    ส่งต่อ
+                </a>
+            }
+            <a asp-action="Index" class="btn-secondary">กลับ</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid-responsive-2">
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ข้อมูลหนังสือ</h3>
+            </div>
+            <div class="card-body space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <span class="text-sm text-gray-500">สถานะ</span>
+                    @{
+                        var statusClass = doc.StatusName switch
+                        {
+                            "ดำเนินการแล้ว" or "Completed" => "badge-success",
+                            "รอดำเนินการ" or "Pending" => "badge-warning",
+                            "กำลังดำเนินการ" or "In Progress" => "badge-primary",
+                            _ => "badge-gray"
+                        };
+                    }
+                    <span class="@statusClass">@doc.StatusName</span>
+                </div>
+
+                <div>
+                    <p class="text-gray-500 text-sm">เรื่อง</p>
+                    <p class="font-medium text-gray-900 text-lg">@doc.Subject</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-500">จาก</p>
+                        <p class="font-medium text-gray-900">@doc.FromOrganization</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">ประเภท</p>
+                        <p class="font-medium text-gray-900">@doc.DocumentTypeName</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">ลงวันที่</p>
+                        <p class="font-medium text-gray-900">@doc.DocumentDate.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">วันที่รับ</p>
+                        <p class="font-medium text-gray-900">@doc.ReceivedOrSentDate.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">ชั้นความเร็ว</p>
+                        @{
+                            var priorityClass = doc.PriorityName switch
+                            {
+                                "ด่วนที่สุด" => "badge-danger",
+                                "ด่วนมาก" => "badge-warning",
+                                "ด่วน" => "badge-primary",
+                                _ => "badge-gray"
+                            };
+                        }
+                        <span class="@priorityClass">@doc.PriorityName</span>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">ชั้นความลับ</p>
+                        <p class="font-medium text-gray-900">@doc.ConfidentialityName</p>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(doc.Summary))
+                {
+                    <div class="pt-3 border-t">
+                        <p class="text-gray-500 text-sm">สรุปเนื้อหา</p>
+                        <p class="text-gray-900">@doc.Summary</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (doc.Attachments.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ไฟล์แนบ (@doc.Attachments.Count)</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="space-y-2">
+                        @foreach (var att in doc.Attachments)
+                        {
+                            <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-medium text-gray-900 text-sm">@att.OriginalFileName</p>
+                                        <p class="text-xs text-gray-500">@((att.FileSize / 1024).ToString("N0")) KB</p>
+                                    </div>
+                                </div>
+                                <a href="@att.FilePath" target="_blank" class="btn-ghost btn-sm">ดาวน์โหลด</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">การดำเนินการ</h3>
+            </div>
+            <div class="card-body space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">หน่วยงานรับผิดชอบ</span>
+                    <span class="font-medium">@(doc.ResponsibleDepartment ?? "-")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ผู้รับผิดชอบ</span>
+                    <span class="font-medium">@(doc.ResponsiblePerson ?? "-")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">กำหนดเสร็จ</span>
+                    @if (doc.DueDate.HasValue)
+                    {
+                        var days = (doc.DueDate.Value - DateTime.Today).Days;
+                        var cls = days < 0 ? "text-red-600" : days <= 3 ? "text-yellow-600" : "text-gray-900";
+                        <span class="font-medium @cls">@doc.DueDate.Value.ToString("dd/MM/yyyy")</span>
+                    }
+                    else
+                    {
+                        <span class="font-medium">-</span>
+                    }
+                </div>
+                @if (doc.CompletedDate.HasValue)
+                {
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">วันที่เสร็จ</span>
+                        <span class="font-medium text-green-600">@doc.CompletedDate.Value.ToString("dd/MM/yyyy")</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ข้อมูลการลงทะเบียน</h3>
+            </div>
+            <div class="card-body space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ผู้ลงทะเบียน</span>
+                    <span class="font-medium">@doc.RegisteredByName</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">วันที่ลงทะเบียน</span>
+                    <span class="font-medium">@doc.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            </div>
+        </div>
+
+        @if (doc.Routings.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ประวัติการส่งต่อ</h3>
+                </div>
+                <div class="card-body">
+                    <div class="relative">
+                        @foreach (var route in doc.Routings.OrderBy(r => r.SequenceNumber))
+                        {
+                            var isLast = route == doc.Routings.OrderBy(r => r.SequenceNumber).Last();
+                            <div class="flex gap-3 pb-4 @(isLast ? "" : "border-l-2 border-gray-200 ml-2")">
+                                <div class="w-4 h-4 bg-blue-500 rounded-full flex-shrink-0 -ml-2"></div>
+                                <div class="flex-1 -mt-1">
+                                    <p class="font-medium text-sm">@route.FromDepartment ? @route.ToDepartment</p>
+                                    <p class="text-xs text-gray-500">@route.SentDate.ToString("dd/MM/yy HH:mm")</p>
+                                    @if (route.ReceivedDate.HasValue)
+                                    {
+                                        <p class="text-xs text-green-600">รับแล้ว: @route.ReceivedDate.Value.ToString("dd/MM/yy HH:mm")</p>
+                                    }
+                                    @if (!string.IsNullOrEmpty(route.Instructions))
+                                    {
+                                        <p class="text-xs text-gray-600 mt-1">@route.Instructions</p>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@using QSHC_EOffice.Areas.Admin.Controllers
+@model UserManagementViewModel
+@{
+    ViewData["Title"] = "จัดการผู้ใช้งาน";
+}
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">จัดการผู้ใช้งาน</h1>
+        <p class="mt-1 text-sm text-gray-500">ระบบจัดการบัญชีผู้ใช้</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border p-8">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-blue-100 rounded-full mx-auto flex items-center justify-center mb-6">
+                <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+            </div>
+            
+            <h2 class="text-xl font-semibold text-gray-900 mb-2">@Model.Message</h2>
+            <p class="text-gray-500 mb-6">@Model.HelpText</p>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-left">
+                <h3 class="font-medium text-blue-800 mb-2">
+                    <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    ข้อมูลสำคัญ
+                </h3>
+                <ul class="text-sm text-blue-700 space-y-1">
+                    <li>• ผู้ใช้งานลงชื่อเข้าใช้ด้วย AD Account ของมหาวิทยาลัย</li>
+                    <li>• Roles และ Permissions ถูกกำหนดจากระบบ QSHC Auth</li>
+                    <li>• การเปลี่ยนแปลงสิทธิ์ต้องดำเนินการผ่านระบบกลาง</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

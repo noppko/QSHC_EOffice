@@ -1,0 +1,145 @@
+@model QSHC_EOffice.Application.DTOs.MeetingRoom.RoomBookingDto
+@{
+    ViewData["Title"] = "รายละเอียดการจอง";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">รายการจอง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">รายละเอียด</span>
+    </nav>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="page-title">รายละเอียดการจอง</h1>
+            <p class="page-subtitle">หมายเลข: @Model.BookingNumber</p>
+        </div>
+        <div class="flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-outline">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                แก้ไข
+            </a>
+            <a asp-action="Index" class="btn-secondary">กลับ</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid-responsive-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลการจอง</h3>
+        </div>
+        <div class="card-body space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b">
+                <span class="text-sm text-gray-500">สถานะ</span>
+                @{
+                    var statusClass = Model.StatusName switch
+                    {
+                        "อนุมัติ" or "Approved" => "badge-success",
+                        "รออนุมัติ" or "Pending" => "badge-warning",
+                        "ไม่อนุมัติ" or "Rejected" => "badge-danger",
+                        "ยกเลิก" or "Cancelled" => "badge-gray",
+                        _ => "badge-primary"
+                    };
+                }
+                <span class="@statusClass">@Model.StatusName</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <p class="text-gray-500">ห้องประชุม</p>
+                    <p class="font-medium text-gray-900">@Model.RoomName</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">หัวข้อ</p>
+                    <p class="font-medium text-gray-900">@Model.Subject</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">วันที่</p>
+                    <p class="font-medium text-gray-900">@Model.BookingDate.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("th-TH"))</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">เวลา</p>
+                    <p class="font-medium text-gray-900">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm") น.</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">จำนวนผู้เข้าร่วม</p>
+                    <p class="font-medium text-gray-900">@Model.AttendeeCount คน</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">หน่วยงาน</p>
+                    <p class="font-medium text-gray-900">@(Model.Department ?? "-")</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="pt-3 border-t">
+                    <p class="text-gray-500 text-sm">รายละเอียด</p>
+                    <p class="text-gray-900">@Model.Description</p>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.Remarks))
+            {
+                <div class="pt-3 border-t">
+                    <p class="text-gray-500 text-sm">หมายเหตุ</p>
+                    <p class="text-gray-900">@Model.Remarks</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ข้อมูลผู้จอง</h3>
+            </div>
+            <div class="card-body space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ผู้จอง</span>
+                    <span class="font-medium">@Model.BookedByName</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">เบอร์โทร</span>
+                    <span class="font-medium">@(Model.ContactPhone ?? "-")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">วันที่จอง</span>
+                    <span class="font-medium">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ApprovedByName))
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ข้อมูลการอนุมัติ</h3>
+                </div>
+                <div class="card-body space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">ผู้อนุมัติ</span>
+                        <span class="font-medium">@Model.ApprovedByName</span>
+                    </div>
+                    @if (Model.ApprovedAt.HasValue)
+                    {
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">วันที่อนุมัติ</span>
+                            <span class="font-medium">@Model.ApprovedAt.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.RejectionReason))
+                    {
+                        <div class="pt-3 border-t">
+                            <p class="text-gray-500">เหตุผลที่ไม่อนุมัติ</p>
+                            <p class="text-red-600">@Model.RejectionReason</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

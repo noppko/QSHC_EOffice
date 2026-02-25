@@ -1,0 +1,200 @@
+@model QSHC_EOffice.Application.DTOs.Vehicle.VehicleBookingDto
+@{
+    ViewData["Title"] = "รายละเอียดการจองรถ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">รายการจอง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">รายละเอียด</span>
+    </nav>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="page-title">รายละเอียดการจองรถ</h1>
+            <p class="page-subtitle">หมายเลข: @Model.BookingNumber</p>
+        </div>
+        <div class="flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-outline">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                แก้ไข
+            </a>
+            <a asp-action="Index" class="btn-secondary">กลับ</a>
+        </div>
+    </div>
+</div>
+
+<div class="grid-responsive-2">
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ข้อมูลการเดินทาง</h3>
+            </div>
+            <div class="card-body space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <span class="text-sm text-gray-500">สถานะ</span>
+                    @{
+                        var statusClass = Model.StatusName switch
+                        {
+                            "อนุมัติ" or "Approved" => "badge-success",
+                            "รออนุมัติ" or "Pending" => "badge-warning",
+                            "ไม่อนุมัติ" or "Rejected" => "badge-danger",
+                            "ยกเลิก" or "Cancelled" => "badge-gray",
+                            "เสร็จสิ้น" or "Completed" => "badge-primary",
+                            _ => "badge-gray"
+                        };
+                    }
+                    <span class="@statusClass">@Model.StatusName</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-500">จุดหมาย</p>
+                        <p class="font-medium text-gray-900">@Model.Destination</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">วัตถุประสงค์</p>
+                        <p class="font-medium text-gray-900">@Model.TripPurposeName</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">วันเวลาไป</p>
+                        <p class="font-medium text-gray-900">@Model.StartDate.ToString("dd/MM/yyyy") @Model.StartTime.ToString(@"hh\:mm")</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">วันเวลากลับ</p>
+                        <p class="font-medium text-gray-900">@Model.EndDate.ToString("dd/MM/yyyy") @Model.EndTime.ToString(@"hh\:mm")</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">จำนวนผู้โดยสาร</p>
+                        <p class="font-medium text-gray-900">@Model.PassengerCount คน</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-500">หน่วยงาน</p>
+                        <p class="font-medium text-gray-900">@(Model.Department ?? "-")</p>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.TripDescription))
+                {
+                    <div class="pt-3 border-t">
+                        <p class="text-gray-500 text-sm">รายละเอียด</p>
+                        <p class="text-gray-900">@Model.TripDescription</p>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.PassengerList))
+                {
+                    <div class="pt-3 border-t">
+                        <p class="text-gray-500 text-sm">ผู้ร่วมเดินทาง</p>
+                        <p class="text-gray-900">@Model.PassengerList</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ยานพาหนะ & พนักงานขับ</h3>
+            </div>
+            <div class="card-body space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ยานพาหนะ</span>
+                    <span class="font-medium">@Model.VehicleName</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ทะเบียน</span>
+                    <span class="font-medium">@Model.LicensePlate</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">พนักงานขับ</span>
+                    <span class="font-medium">@(Model.DriverName ?? "ขับเอง")</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">ข้อมูลผู้จอง</h3>
+            </div>
+            <div class="card-body space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ผู้จอง</span>
+                    <span class="font-medium">@Model.BookedByName</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">เบอร์โทร</span>
+                    <span class="font-medium">@(Model.ContactPhone ?? "-")</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">วันที่จอง</span>
+                    <span class="font-medium">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ApprovedByName))
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ข้อมูลการอนุมัติ</h3>
+                </div>
+                <div class="card-body space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">ผู้อนุมัติ</span>
+                        <span class="font-medium">@Model.ApprovedByName</span>
+                    </div>
+                    @if (Model.ApprovedAt.HasValue)
+                    {
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">วันที่อนุมัติ</span>
+                            <span class="font-medium">@Model.ApprovedAt.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.RejectionReason))
+                    {
+                        <div class="pt-3 border-t">
+                            <p class="text-gray-500">เหตุผลที่ไม่อนุมัติ</p>
+                            <p class="text-red-600">@Model.RejectionReason</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.TotalDistance.HasValue || Model.StartMileage.HasValue)
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">ข้อมูลการใช้งาน</h3>
+                </div>
+                <div class="card-body space-y-3 text-sm">
+                    @if (Model.StartMileage.HasValue)
+                    {
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">เลขไมล์เริ่ม</span>
+                            <span class="font-medium">@Model.StartMileage?.ToString("N0") กม.</span>
+                        </div>
+                    }
+                    @if (Model.EndMileage.HasValue)
+                    {
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">เลขไมล์สิ้นสุด</span>
+                            <span class="font-medium">@Model.EndMileage?.ToString("N0") กม.</span>
+                        </div>
+                    }
+                    @if (Model.TotalDistance.HasValue)
+                    {
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">ระยะทางรวม</span>
+                            <span class="font-medium text-green-600">@Model.TotalDistance?.ToString("N0") กม.</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

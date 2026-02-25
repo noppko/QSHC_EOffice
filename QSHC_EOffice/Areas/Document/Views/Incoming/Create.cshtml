@@ -1,0 +1,130 @@
+@model QSHC_EOffice.Application.DTOs.Document.DocumentFormViewModel
+@{
+    ViewData["Title"] = "ลงทะเบียนหนังสือรับ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">หนังสือรับ</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">ลงทะเบียน</span>
+    </nav>
+    <h1 class="page-title">ลงทะเบียนหนังสือรับ</h1>
+    <p class="page-subtitle">กรอกข้อมูลเพื่อลงทะเบียนหนังสือรับเข้า</p>
+</div>
+
+<div class="max-w-3xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลหนังสือ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.ReferenceNumber" class="form-label form-label-required">เลขที่หนังสือ</label>
+                        <input asp-for="CreateDto!.ReferenceNumber" class="form-input" placeholder="เลขที่หนังสือต้นทาง" />
+                        <span asp-validation-for="CreateDto!.ReferenceNumber" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.DocumentTypeId" class="form-label form-label-required">ประเภทหนังสือ</label>
+                        <select asp-for="CreateDto!.DocumentTypeId" asp-items="Model.DocumentTypes" class="form-select">
+                            <option value="">-- เลือกประเภท --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.DocumentTypeId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Subject" class="form-label form-label-required">เรื่อง</label>
+                    <input asp-for="CreateDto!.Subject" class="form-input" placeholder="ระบุเรื่องหนังสือ" />
+                    <span asp-validation-for="CreateDto!.Subject" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.FromOrganization" class="form-label form-label-required">จาก (หน่วยงาน)</label>
+                    <input asp-for="CreateDto!.FromOrganization" class="form-input" placeholder="ชื่อหน่วยงานต้นทาง" />
+                    <span asp-validation-for="CreateDto!.FromOrganization" class="form-error"></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.DocumentDate" class="form-label form-label-required">ลงวันที่</label>
+                        <input asp-for="CreateDto!.DocumentDate" type="date" class="form-input" />
+                        <span asp-validation-for="CreateDto!.DocumentDate" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.ReceivedOrSentDate" class="form-label form-label-required">วันที่รับ</label>
+                        <input asp-for="CreateDto!.ReceivedOrSentDate" type="date" class="form-input" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="CreateDto!.ReceivedOrSentDate" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.PriorityId" class="form-label form-label-required">ชั้นความเร็ว</label>
+                        <select asp-for="CreateDto!.PriorityId" asp-items="Model.Priorities" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.PriorityId" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.ConfidentialityId" class="form-label form-label-required">ชั้นความลับ</label>
+                        <select asp-for="CreateDto!.ConfidentialityId" asp-items="Model.Confidentialities" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.ConfidentialityId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Summary" class="form-label">สรุปเนื้อหา</label>
+                    <textarea asp-for="CreateDto!.Summary" class="form-textarea" rows="3" placeholder="สรุปเนื้อหาหนังสือ"></textarea>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-medium text-gray-900 mb-3">การดำเนินการ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.ResponsibleDepartment" class="form-label">หน่วยงานรับผิดชอบ</label>
+                            <input asp-for="CreateDto!.ResponsibleDepartment" class="form-input" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="CreateDto!.ResponsiblePerson" class="form-label">ผู้รับผิดชอบ</label>
+                            <input asp-for="CreateDto!.ResponsiblePerson" class="form-input" />
+                        </div>
+                    </div>
+                    <div class="form-group mt-4 mb-0">
+                        <label asp-for="CreateDto!.DueDate" class="form-label">กำหนดเสร็จ</label>
+                        <input asp-for="CreateDto!.DueDate" type="date" class="form-input sm:w-1/2" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ไฟล์แนบ</label>
+                    <input type="file" name="attachments" multiple class="form-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
+                    <span class="form-hint">รองรับไฟล์ PDF, Word, Excel, รูปภาพ (สูงสุด 10MB ต่อไฟล์)</span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="CreateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึก
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

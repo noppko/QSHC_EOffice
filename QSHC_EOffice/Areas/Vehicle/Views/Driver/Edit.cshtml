@@ -1,0 +1,114 @@
+@model QSHC_EOffice.Application.DTOs.Vehicle.DriverFormViewModel
+@{
+    ViewData["Title"] = "แก้ไขพนักงานขับรถ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">พนักงานขับรถ</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">แก้ไข</span>
+    </nav>
+    <h1 class="page-title">แก้ไขพนักงานขับรถ</h1>
+</div>
+
+<div class="max-w-2xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลพนักงานขับรถ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="UpdateDto!.Id" />
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.EmployeeCode" class="form-label form-label-required">รหัสพนักงาน</label>
+                    <input asp-for="UpdateDto!.EmployeeCode" class="form-input" />
+                    <span asp-validation-for="UpdateDto!.EmployeeCode" class="form-error"></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.TitleId" class="form-label">คำนำหน้า</label>
+                        <select asp-for="UpdateDto!.TitleId" asp-items="Model.Titles" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.FirstName" class="form-label form-label-required">ชื่อ</label>
+                        <input asp-for="UpdateDto!.FirstName" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.FirstName" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.LastName" class="form-label form-label-required">นามสกุล</label>
+                        <input asp-for="UpdateDto!.LastName" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.LastName" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.NickName" class="form-label">ชื่อเล่น</label>
+                        <input asp-for="UpdateDto!.NickName" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.PhoneNumber" class="form-label">เบอร์โทร</label>
+                        <input asp-for="UpdateDto!.PhoneNumber" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-medium text-gray-900 mb-3">ข้อมูลใบขับขี่</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="form-group mb-0">
+                            <label asp-for="UpdateDto!.LicenseNumber" class="form-label">เลขใบขับขี่</label>
+                            <input asp-for="UpdateDto!.LicenseNumber" class="form-input" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="UpdateDto!.LicenseType" class="form-label">ประเภท</label>
+                            <input asp-for="UpdateDto!.LicenseType" class="form-input" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="UpdateDto!.LicenseExpiryDate" class="form-label">วันหมดอายุ</label>
+                            <input asp-for="UpdateDto!.LicenseExpiryDate" type="date" class="form-input" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.StatusId" class="form-label form-label-required">สถานะ</label>
+                    <select asp-for="UpdateDto!.StatusId" asp-items="Model.Statuses" class="form-select">
+                        <option value="">-- เลือกสถานะ --</option>
+                    </select>
+                    <span asp-validation-for="UpdateDto!.StatusId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="UpdateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="flex items-center cursor-pointer">
+                        <input asp-for="UpdateDto!.IsActive" type="checkbox" class="form-checkbox" />
+                        <span class="ml-2 text-sm text-gray-700">เปิดใช้งาน</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึกการแก้ไข
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

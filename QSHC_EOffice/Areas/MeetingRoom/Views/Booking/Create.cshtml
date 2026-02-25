@@ -1,0 +1,165 @@
+@model QSHC_EOffice.Application.DTOs.MeetingRoom.BookingFormViewModel
+@{
+    ViewData["Title"] = "จองห้องประชุม";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">รายการจอง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">จองห้องประชุม</span>
+    </nav>
+    <h1 class="page-title">จองห้องประชุม</h1>
+    <p class="page-subtitle">กรอกข้อมูลเพื่อจองห้องประชุม</p>
+</div>
+
+<div class="grid-responsive-2">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลการจอง</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" id="bookingForm">
+                <div class="form-group">
+                    <label asp-for="CreateDto!.RoomId" class="form-label form-label-required">ห้องประชุม</label>
+                    <select asp-for="CreateDto!.RoomId" asp-items="Model.Rooms" class="form-select">
+                        <option value="">-- เลือกห้องประชุม --</option>
+                    </select>
+                    <span asp-validation-for="CreateDto!.RoomId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Subject" class="form-label form-label-required">หัวข้อการประชุม</label>
+                    <input asp-for="CreateDto!.Subject" class="form-input" placeholder="ระบุหัวข้อการประชุม" />
+                    <span asp-validation-for="CreateDto!.Subject" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Description" class="form-label">รายละเอียด</label>
+                    <textarea asp-for="CreateDto!.Description" class="form-textarea" rows="3" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.BookingDate" class="form-label form-label-required">วันที่</label>
+                        <input asp-for="CreateDto!.BookingDate" type="date" class="form-input" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                        <span asp-validation-for="CreateDto!.BookingDate" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.StartTime" class="form-label form-label-required">เวลาเริ่ม</label>
+                        <input asp-for="CreateDto!.StartTime" type="time" class="form-input" />
+                        <span asp-validation-for="CreateDto!.StartTime" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.EndTime" class="form-label form-label-required">เวลาสิ้นสุด</label>
+                        <input asp-for="CreateDto!.EndTime" type="time" class="form-input" />
+                        <span asp-validation-for="CreateDto!.EndTime" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div id="availabilityMessage" class="hidden mb-4"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.AttendeeCount" class="form-label">จำนวนผู้เข้าร่วม</label>
+                        <input asp-for="CreateDto!.AttendeeCount" type="number" class="form-input" min="1" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Department" class="form-label">หน่วยงาน</label>
+                        <input asp-for="CreateDto!.Department" class="form-input" placeholder="หน่วยงาน/แผนก" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.ContactPhone" class="form-label">เบอร์โทรติดต่อ</label>
+                    <input asp-for="CreateDto!.ContactPhone" class="form-input" placeholder="เบอร์โทรศัพท์" />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="CreateDto!.Remarks" class="form-textarea" rows="2" placeholder="หมายเหตุเพิ่มเติม"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึกการจอง
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">คำแนะนำ</h3>
+            </div>
+            <div class="card-body">
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>กรุณาจองล่วงหน้าอย่างน้อย 1 วันทำการ</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>การจองจะต้องได้รับการอนุมัติก่อนใช้งาน</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>หากต้องการยกเลิก กรุณาแจ้งล่วงหน้าอย่างน้อย 2 ชั่วโมง</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roomSelect = document.getElementById('CreateDto_RoomId');
+            const dateInput = document.getElementById('CreateDto_BookingDate');
+            const startInput = document.getElementById('CreateDto_StartTime');
+            const endInput = document.getElementById('CreateDto_EndTime');
+            const messageDiv = document.getElementById('availabilityMessage');
+
+            function checkAvailability() {
+                const roomId = roomSelect.value;
+                const date = dateInput.value;
+                const start = startInput.value;
+                const end = endInput.value;
+
+                if (roomId && date && start && end) {
+                    fetch(`/MeetingRoom/Booking/CheckAvailability?roomId=${roomId}&date=${date}&startTime=${start}&endTime=${end}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            messageDiv.classList.remove('hidden');
+                            if (data.available) {
+                                messageDiv.className = 'alert-success mb-4';
+                                messageDiv.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>ช่วงเวลานี้ว่าง สามารถจองได้</span>';
+                            } else {
+                                messageDiv.className = 'alert-danger mb-4';
+                                messageDiv.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg><span>ช่วงเวลานี้ไม่ว่าง กรุณาเลือกช่วงเวลาอื่น</span>';
+                            }
+                        });
+                }
+            }
+
+            roomSelect.addEventListener('change', checkAvailability);
+            dateInput.addEventListener('change', checkAvailability);
+            startInput.addEventListener('change', checkAvailability);
+            endInput.addEventListener('change', checkAvailability);
+        });
+    </script>
+}

@@ -1,0 +1,103 @@
+@model List<QSHC_EOffice.Application.DTOs.Vehicle.VehicleBookingListDto>
+@{
+    ViewData["Title"] = "การจองของฉัน";
+}
+
+<div class="page-header">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="page-title">การจองรถของฉัน</h1>
+            <p class="page-subtitle">รายการจองยานพาหนะทั้งหมดของคุณ</p>
+        </div>
+        <a asp-action="Create" class="btn-primary">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            จองรถ
+        </a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <div class="empty-state">
+            <svg class="empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+            </svg>
+            <h3 class="empty-state-title">ยังไม่มีการจอง</h3>
+            <p class="empty-state-text">คุณยังไม่ได้จองยานพาหนะ</p>
+            <div class="mt-6">
+                <a asp-action="Create" class="btn-primary">จองรถ</a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="grid-responsive-3">
+        @foreach (var booking in Model)
+        {
+            var statusClass = booking.StatusName switch
+            {
+                "อนุมัติ" or "Approved" => "badge-success",
+                "รออนุมัติ" or "Pending" => "badge-warning",
+                "ไม่อนุมัติ" or "Rejected" => "badge-danger",
+                "ยกเลิก" or "Cancelled" => "badge-gray",
+                "เสร็จสิ้น" or "Completed" => "badge-primary",
+                _ => "badge-gray"
+            };
+            var isPending = booking.StatusName == "รออนุมัติ" || booking.StatusName == "Pending";
+            var isFuture = booking.StartDate >= DateTime.Today;
+
+            <div class="card card-hover">
+                <div class="card-body">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="@statusClass">@booking.StatusName</span>
+                        <span class="text-xs text-gray-500">@booking.BookingNumber</span>
+                    </div>
+
+                    <h3 class="font-semibold text-gray-900 line-clamp-1 mb-2">@booking.Destination</h3>
+
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span>@booking.LicensePlate</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>@booking.StartDate.ToString("dd MMM yyyy", new System.Globalization.CultureInfo("th-TH"))</span>
+                            @if (booking.EndDate != booking.StartDate)
+                            {
+                                <span>- @booking.EndDate.ToString("dd MMM", new System.Globalization.CultureInfo("th-TH"))</span>
+                            }
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <span>@(booking.DriverName ?? "ขับเอง")</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer flex gap-2">
+                    <a asp-action="Details" asp-route-id="@booking.Id" class="btn-ghost btn-sm flex-1">
+                        รายละเอียด
+                    </a>
+                    @if (isPending && isFuture)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@booking.Id" method="post" class="flex-1"
+                              onsubmit="return confirm('ต้องการยกเลิกการจองนี้หรือไม่?')">
+                            <button type="submit" class="btn-danger btn-sm w-full">ยกเลิก</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

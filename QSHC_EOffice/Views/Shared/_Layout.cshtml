@@ -1,0 +1,357 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>@ViewData["Title"] - QSHC E-Office</title>
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <!-- Alpine.js CSP Build -->
+    <script defer src="~/lib/alpinejs/alpine.min.js"></script>
+</head>
+<body class="min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false, adminOpen: false, roomOpen: false, vehicleOpen: false, docOpen: false }">
+    <!-- Modern Gradient Background -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40">
+        <nav class="mx-3 sm:mx-4 mt-3 sm:mt-4 rounded-2xl shadow-2xl overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 25%, #4338ca 50%, #6366f1 75%, #818cf8 100%);">
+            <!-- Subtle shimmer overlay -->
+            <div class="absolute inset-0 opacity-10" style="background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);"></div>
+            <div class="relative page-container">
+                <div class="flex items-center justify-between h-16 sm:h-[4.25rem]">
+                    <!-- Logo & Brand -->
+                    <div class="flex items-center">
+                        <a asp-area="" asp-controller="Home" asp-action="Index" class="flex items-center gap-3 group">
+                            <div class="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg ring-1 ring-white/20 group-hover:bg-white/25 group-hover:ring-white/40 group-hover:scale-110 transition-all duration-300">
+                                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="text-lg font-bold text-white tracking-tight">QSHC E-Office</span>
+                                <span class="hidden sm:block text-[11px] text-indigo-200/80 font-light tracking-wide">ระบบสำนักงานอิเล็กทรอนิกส์</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center">
+                        <!-- Divider -->
+                        <div class="w-px h-8 bg-white/15 mr-3"></div>
+
+                        <div class="flex items-center gap-0.5">
+                            <a asp-area="" asp-controller="Home" asp-action="Index" class="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                                <svg class="w-4 h-4 text-indigo-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                </svg>
+                                หน้าแรก
+                            </a>
+                            
+                            <!-- Admin Dropdown -->
+                            <div class="relative" x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false">
+                                <button class="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                                    <svg class="w-4 h-4 text-indigo-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    จัดการระบบ
+                                    <svg class="h-3.5 w-3.5 text-indigo-300 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="dropdown-menu left-0">
+                                    <a asp-area="Admin" asp-controller="ReferenceValue" asp-action="Index" class="dropdown-item">ค่าอ้างอิง</a>
+                                    <a asp-area="Admin" asp-controller="User" asp-action="Index" class="dropdown-item">จัดการผู้ใช้</a>
+                                    <a asp-area="Admin" asp-controller="Role" asp-action="Index" class="dropdown-item">จัดการสิทธิ์</a>
+                                    <a asp-area="Admin" asp-controller="Setting" asp-action="Index" class="dropdown-item">ตั้งค่าระบบ</a>
+                                </div>
+                            </div>
+
+                            <!-- MeetingRoom Dropdown -->
+                            <div class="relative" x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false">
+                                <button class="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                                    <svg class="w-4 h-4 text-indigo-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    ห้องประชุม
+                                    <svg class="h-3.5 w-3.5 text-indigo-300 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="dropdown-menu left-0">
+                                    <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Calendar" class="dropdown-item">ปฏิทิน</a>
+                                    <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Index" asp-route-searchTerm=" " class="dropdown-item">รายการจอง</a>
+                                    <a asp-area="MeetingRoom" asp-controller="Room" asp-action="Index" class="dropdown-item">จัดการห้อง</a>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle Dropdown -->
+                            <div class="relative" x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false">
+                                <button class="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                                    <svg class="w-4 h-4 text-indigo-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                                    </svg>
+                                    ยานพาหนะ
+                                    <svg class="h-3.5 w-3.5 text-indigo-300 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="dropdown-menu left-0">
+                                    <a asp-area="Vehicle" asp-controller="Booking" asp-action="Calendar" class="dropdown-item">ปฏิทิน</a>
+                                    <a asp-area="Vehicle" asp-controller="Booking" asp-action="Index" asp-route-searchTerm=" " class="dropdown-item">รายการจอง</a>
+                                    <a asp-area="Vehicle" asp-controller="Vehicle" asp-action="Index" class="dropdown-item">จัดการรถ</a>
+                                    <a asp-area="Vehicle" asp-controller="Driver" asp-action="Index" class="dropdown-item">พนักงานขับรถ</a>
+                                </div>
+                            </div>
+
+                            <!-- Document Dropdown -->
+                            <div class="relative" x-data="{ open: false }" x-on:mouseenter="open = true" x-on:mouseleave="open = false">
+                                <button class="group flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                                    <svg class="w-4 h-4 text-indigo-300 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    เอกสาร
+                                    <svg class="h-3.5 w-3.5 text-indigo-300 transition-transform duration-200" x-bind:class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="dropdown-menu left-0">
+                                    <a asp-area="Document" asp-controller="Incoming" asp-action="Index" class="dropdown-item">หนังสือรับ</a>
+                                    <a asp-area="Document" asp-controller="Outgoing" asp-action="Index" class="dropdown-item">หนังสือส่ง</a>
+                                    <a asp-area="Document" asp-controller="Tracking" asp-action="Index" class="dropdown-item">ติดตามเอกสาร</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: User Menu & Mobile Toggle -->
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <!-- Divider (Desktop) -->
+                        <div class="hidden lg:block w-px h-8 bg-white/15"></div>
+
+                        <!-- User Menu (Desktop) -->
+                        <div class="hidden sm:block">
+                            <partial name="_LoginPartial" />
+                        </div>
+
+                        <!-- Mobile menu button -->
+                        <button type="button" 
+                                class="lg:hidden text-white hover:bg-white/15 p-2.5 rounded-xl transition-all duration-200 active:scale-95"
+                                x-on:click="mobileMenuOpen = !mobileMenuOpen">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 -translate-y-4"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-4"
+                 class="lg:hidden border-t border-white/10 pt-4 pb-4">
+                <div class="px-4 space-y-2">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl text-white hover:bg-white/10 transition-colors">
+                        <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        หน้าแรก
+                    </a>
+                    
+                    <!-- Mobile Accordions -->
+                    <div class="space-y-1">
+                        <button x-on:click="adminOpen = !adminOpen" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-white hover:bg-white/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                จัดการระบบ
+                            </span>
+                            <svg class="w-5 h-5 transition-transform text-indigo-300" x-bind:class="adminOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="adminOpen" x-collapse class="pl-12 space-y-1">
+                            <a asp-area="Admin" asp-controller="ReferenceValue" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">ค่าอ้างอิง</a>
+                            <a asp-area="Admin" asp-controller="User" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">จัดการผู้ใช้</a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <button x-on:click="roomOpen = !roomOpen" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-white hover:bg-white/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                ห้องประชุม
+                            </span>
+                            <svg class="w-5 h-5 transition-transform text-indigo-300" x-bind:class="roomOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="roomOpen" x-collapse class="pl-12 space-y-1">
+                            <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Calendar" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">ปฏิทิน</a>
+                            <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Index" asp-route-searchTerm=" " class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">รายการจอง</a>
+                            <a asp-area="MeetingRoom" asp-controller="Room" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">จัดการห้อง</a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <button x-on:click="vehicleOpen = !vehicleOpen" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-white hover:bg-white/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                ยานพาหนะ
+                            </span>
+                            <svg class="w-5 h-5 transition-transform text-indigo-300" x-bind:class="vehicleOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="vehicleOpen" x-collapse class="pl-12 space-y-1">
+                            <a asp-area="Vehicle" asp-controller="Booking" asp-action="Calendar" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">ปฏิทิน</a>
+                            <a asp-area="Vehicle" asp-controller="Booking" asp-action="Index" asp-route-searchTerm=" " class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">รายการจอง</a>
+                            <a asp-area="Vehicle" asp-controller="Vehicle" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">จัดการรถ</a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <button x-on:click="docOpen = !docOpen" class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-white hover:bg-white/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                เอกสาร
+                            </span>
+                            <svg class="w-5 h-5 transition-transform text-indigo-300" x-bind:class="docOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div x-show="docOpen" x-collapse class="pl-12 space-y-1">
+                            <a asp-area="Document" asp-controller="Incoming" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">หนังสือรับ</a>
+                            <a asp-area="Document" asp-controller="Outgoing" asp-action="Index" class="block px-4 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10">หนังสือส่ง</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile User Menu -->
+                    <div class="pt-4 mt-4 border-t border-white/10 sm:hidden">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Toast Notifications -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="fixed top-24 right-4 z-50" x-data="{ show: true }" x-show="show" x-init="setTimeout(function() { show = false }, 5000)"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-x-8 scale-95"
+             x-transition:enter-end="opacity-100 translate-x-0 scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-x-0 scale-100"
+             x-transition:leave-end="opacity-0 translate-x-8 scale-95">
+            <div class="toast-success">
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold">สำเร็จ!</p>
+                    <p class="text-sm text-white/80">@TempData["Success"]</p>
+                </div>
+                <button x-on:click="show = false" class="ml-4 hover:bg-white/20 rounded-lg p-1.5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="fixed top-24 right-4 z-50" x-data="{ show: true }" x-show="show" x-init="setTimeout(function() { show = false }, 5000)"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-x-8 scale-95"
+             x-transition:enter-end="opacity-100 translate-x-0 scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-x-0 scale-100"
+             x-transition:leave-end="opacity-0 translate-x-8 scale-95">
+            <div class="toast-error">
+                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <p class="font-semibold">เกิดข้อผิดพลาด!</p>
+                    <p class="text-sm text-white/80">@TempData["Error"]</p>
+                </div>
+                <button x-on:click="show = false" class="ml-4 hover:bg-white/20 rounded-lg p-1.5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    }
+
+    <!-- Main Content -->
+    <main class="flex-1 py-6">
+        <div class="page-container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Modern Footer -->
+    <footer class="mt-auto">
+        <div class="glass mx-4 mb-4 rounded-2xl">
+            <div class="page-container py-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                            <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-800">QSHC E-Office</p>
+                            <p class="text-xs text-gray-500">&copy; @DateTime.Now.Year ศูนย์หัวใจสิริกิติ์ ภาคตะวันออกเฉียงเหนือ</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <a asp-area="" asp-controller="Home" asp-action="Privacy" class="hover:text-blue-600 transition-colors">
+                            นโยบายความเป็นส่วนตัว
+                        </a>
+                        <span class="text-gray-300">|</span>
+                        <span>v1.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

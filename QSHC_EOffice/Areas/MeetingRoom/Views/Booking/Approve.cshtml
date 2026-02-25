@@ -1,0 +1,120 @@
+@model QSHC_EOffice.Application.DTOs.MeetingRoom.RoomBookingDto
+@{
+    ViewData["Title"] = "อนุมัติการจอง";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">รายการจอง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">อนุมัติการจอง</span>
+    </nav>
+    <h1 class="page-title">อนุมัติการจอง</h1>
+</div>
+
+<div class="max-w-2xl">
+    <div class="card mb-6">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลการจอง</h3>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                    <p class="text-gray-500">หมายเลขการจอง</p>
+                    <p class="font-medium text-gray-900">@Model.BookingNumber</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">ห้องประชุม</p>
+                    <p class="font-medium text-gray-900">@Model.RoomName</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">หัวข้อ</p>
+                    <p class="font-medium text-gray-900">@Model.Subject</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">ผู้จอง</p>
+                    <p class="font-medium text-gray-900">@Model.BookedByName</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">วันที่</p>
+                    <p class="font-medium text-gray-900">@Model.BookingDate.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("th-TH"))</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">เวลา</p>
+                    <p class="font-medium text-gray-900">@Model.StartTime.ToString(@"hh\:mm") - @Model.EndTime.ToString(@"hh\:mm") น.</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">จำนวนผู้เข้าร่วม</p>
+                    <p class="font-medium text-gray-900">@Model.AttendeeCount คน</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">หน่วยงาน</p>
+                    <p class="font-medium text-gray-900">@(Model.Department ?? "-")</p>
+                </div>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="mt-4 pt-4 border-t">
+                    <p class="text-gray-500 text-sm">รายละเอียด</p>
+                    <p class="text-gray-900">@Model.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ดำเนินการอนุมัติ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Approve" method="post" id="approveForm">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                
+                <div class="form-group" id="rejectionReasonGroup" style="display: none;">
+                    <label class="form-label form-label-required">เหตุผลที่ไม่อนุมัติ</label>
+                    <textarea name="RejectionReason" class="form-textarea" rows="3" placeholder="กรุณาระบุเหตุผล"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="submit" name="IsApproved" value="true" class="btn-success flex-1">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        อนุมัติ
+                    </button>
+                    <button type="button" id="rejectBtn" class="btn-danger flex-1">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        ไม่อนุมัติ
+                    </button>
+                </div>
+
+                <div id="confirmRejectGroup" class="mt-4" style="display: none;">
+                    <button type="submit" name="IsApproved" value="false" class="btn-danger w-full">
+                        ยืนยันไม่อนุมัติ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn-outline">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            กลับ
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('rejectBtn').addEventListener('click', function() {
+            document.getElementById('rejectionReasonGroup').style.display = 'block';
+            document.getElementById('confirmRejectGroup').style.display = 'block';
+            this.style.display = 'none';
+        });
+    </script>
+}

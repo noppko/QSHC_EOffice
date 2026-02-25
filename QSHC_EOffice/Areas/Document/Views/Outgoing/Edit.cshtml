@@ -1,0 +1,122 @@
+@model QSHC_EOffice.Application.DTOs.Document.DocumentFormViewModel
+@{
+    ViewData["Title"] = "แก้ไขหนังสือส่ง";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">หนังสือส่ง</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">แก้ไข</span>
+    </nav>
+    <h1 class="page-title">แก้ไขหนังสือส่ง</h1>
+</div>
+
+<div class="max-w-3xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">แก้ไขข้อมูลหนังสือ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="UpdateDto!.Id" />
+                <input type="hidden" asp-for="UpdateDto!.IsIncoming" value="false" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.ReferenceNumber" class="form-label form-label-required">เลขที่หนังสือ</label>
+                        <input asp-for="UpdateDto!.ReferenceNumber" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.ReferenceNumber" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.DocumentTypeId" class="form-label form-label-required">ประเภทหนังสือ</label>
+                        <select asp-for="UpdateDto!.DocumentTypeId" asp-items="Model.DocumentTypes" class="form-select">
+                            <option value="">-- เลือกประเภท --</option>
+                        </select>
+                        <span asp-validation-for="UpdateDto!.DocumentTypeId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.Subject" class="form-label form-label-required">เรื่อง</label>
+                    <input asp-for="UpdateDto!.Subject" class="form-input" />
+                    <span asp-validation-for="UpdateDto!.Subject" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.ToOrganization" class="form-label form-label-required">ถึง (หน่วยงาน)</label>
+                    <input asp-for="UpdateDto!.ToOrganization" class="form-input" />
+                    <span asp-validation-for="UpdateDto!.ToOrganization" class="form-error"></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.DocumentDate" class="form-label form-label-required">ลงวันที่</label>
+                        <input asp-for="UpdateDto!.DocumentDate" type="date" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.DocumentDate" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.ReceivedOrSentDate" class="form-label form-label-required">วันที่ส่ง</label>
+                        <input asp-for="UpdateDto!.ReceivedOrSentDate" type="date" class="form-input" />
+                        <span asp-validation-for="UpdateDto!.ReceivedOrSentDate" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.PriorityId" class="form-label form-label-required">ชั้นความเร็ว</label>
+                        <select asp-for="UpdateDto!.PriorityId" asp-items="Model.Priorities" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="UpdateDto!.PriorityId" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="UpdateDto!.ConfidentialityId" class="form-label form-label-required">ชั้นความลับ</label>
+                        <select asp-for="UpdateDto!.ConfidentialityId" asp-items="Model.Confidentialities" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="UpdateDto!.ConfidentialityId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.Summary" class="form-label">สรุปเนื้อหา</label>
+                    <textarea asp-for="UpdateDto!.Summary" class="form-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-medium text-gray-900 mb-3">ผู้จัดทำ</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="form-group mb-0">
+                            <label asp-for="UpdateDto!.ResponsibleDepartment" class="form-label">หน่วยงาน</label>
+                            <input asp-for="UpdateDto!.ResponsibleDepartment" class="form-input" />
+                        </div>
+                        <div class="form-group mb-0">
+                            <label asp-for="UpdateDto!.ResponsiblePerson" class="form-label">ผู้จัดทำ</label>
+                            <input asp-for="UpdateDto!.ResponsiblePerson" class="form-input" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UpdateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="UpdateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึกการแก้ไข
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

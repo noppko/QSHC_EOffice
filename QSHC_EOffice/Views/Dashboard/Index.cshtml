@@ -1,0 +1,265 @@
+@using QSHC_EOffice.Controllers
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "หน้าหลัก";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Welcome Header -->
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold text-gray-900">ยินดีต้อนรับสู่ระบบ E-Office</h1>
+        <p class="mt-1 text-gray-500">ระบบบริหารจัดการสำนักงาน - วันที่ @DateTime.Now.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("th-TH"))</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Room Stats -->
+        <div class="card bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+            <div class="card-body">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-blue-100 text-sm">ห้องประชุม</p>
+                        <p class="text-3xl font-bold mt-1">@Model.TotalRooms</p>
+                        <p class="text-blue-100 text-xs mt-2">วันนี้มีการจอง @Model.TodayRoomBookings รายการ</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Stats -->
+        <div class="card bg-gradient-to-br from-green-500 to-green-600 text-white">
+            <div class="card-body">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-green-100 text-sm">ยานพาหนะ</p>
+                        <p class="text-3xl font-bold mt-1">@Model.TotalVehicles</p>
+                        <p class="text-green-100 text-xs mt-2">ใช้งานอยู่ @Model.TodayVehicleBookings คัน</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incoming Documents -->
+        <div class="card bg-gradient-to-br from-purple-500 to-purple-600 text-white">
+            <div class="card-body">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-purple-100 text-sm">หนังสือรับเข้า</p>
+                        <p class="text-3xl font-bold mt-1">@Model.DocumentStats.TotalIncoming</p>
+                        <p class="text-purple-100 text-xs mt-2">วันนี้รับ @Model.DocumentStats.TodayReceived เรื่อง</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outgoing Documents -->
+        <div class="card bg-gradient-to-br from-orange-500 to-orange-600 text-white">
+            <div class="card-body">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-orange-100 text-sm">หนังสือส่งออก</p>
+                        <p class="text-3xl font-bold mt-1">@Model.DocumentStats.TotalOutgoing</p>
+                        <p class="text-orange-100 text-xs mt-2">วันนี้ส่ง @Model.DocumentStats.TodaySent เรื่อง</p>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Cards -->
+    @if (Model.PendingRoomBookings > 0 || Model.PendingVehicleBookings > 0 || Model.DocumentStats.PendingDocuments > 0)
+    {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            @if (Model.PendingRoomBookings > 0)
+            {
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-center">
+                    <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-yellow-800">การจองห้องรออนุมัติ</p>
+                        <p class="text-xs text-yellow-600">@Model.PendingRoomBookings รายการ</p>
+                    </div>
+                </div>
+            }
+            @if (Model.PendingVehicleBookings > 0)
+            {
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-center">
+                    <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-yellow-800">การจองรถรออนุมัติ</p>
+                        <p class="text-xs text-yellow-600">@Model.PendingVehicleBookings รายการ</p>
+                    </div>
+                </div>
+            }
+            @if (Model.DocumentStats.OverdueDocuments > 0)
+            {
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center">
+                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-red-800">เอกสารเกินกำหนด</p>
+                        <p class="text-xs text-red-600">@Model.DocumentStats.OverdueDocuments เรื่อง</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Quick Actions -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Create" class="card hover:shadow-lg transition-shadow group">
+            <div class="card-body text-center py-6">
+                <div class="w-12 h-12 mx-auto bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-gray-900">จองห้องประชุม</p>
+            </div>
+        </a>
+        
+        <a asp-area="Vehicle" asp-controller="Booking" asp-action="Create" class="card hover:shadow-lg transition-shadow group">
+            <div class="card-body text-center py-6">
+                <div class="w-12 h-12 mx-auto bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                    </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-gray-900">จองรถ</p>
+            </div>
+        </a>
+        
+        <a asp-area="Document" asp-controller="Incoming" asp-action="Create" class="card hover:shadow-lg transition-shadow group">
+            <div class="card-body text-center py-6">
+                <div class="w-12 h-12 mx-auto bg-purple-100 rounded-lg flex items-center justify-center group-hover:bg-purple-200 transition-colors">
+                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-gray-900">ลงทะเบียนรับ</p>
+            </div>
+        </a>
+        
+        <a asp-area="Document" asp-controller="Tracking" asp-action="Index" class="card hover:shadow-lg transition-shadow group">
+            <div class="card-body text-center py-6">
+                <div class="w-12 h-12 mx-auto bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-200 transition-colors">
+                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <p class="mt-3 text-sm font-medium text-gray-900">ติดตามเอกสาร</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Recent Room Bookings -->
+        <div class="card">
+            <div class="card-header flex items-center justify-between">
+                <h3 class="font-semibold text-gray-900">การจองห้องล่าสุด</h3>
+                <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Index" class="text-sm text-blue-600 hover:text-blue-800">ดูทั้งหมด</a>
+            </div>
+            <div class="divide-y">
+                @foreach (var item in Model.RecentRoomBookings)
+                {
+                    <a asp-area="MeetingRoom" asp-controller="Booking" asp-action="Details" asp-route-id="@item.Id" class="block px-4 py-3 hover:bg-gray-50">
+                        <p class="text-sm font-medium text-gray-900 truncate">@item.Title</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-xs text-gray-500">@item.Subtitle</p>
+                            <span class="text-xs text-gray-400">@item.Date.ToString("dd/MM HH:mm")</span>
+                        </div>
+                    </a>
+                }
+                @if (!Model.RecentRoomBookings.Any())
+                {
+                    <div class="px-4 py-6 text-center text-gray-500 text-sm">ไม่มีรายการ</div>
+                }
+            </div>
+        </div>
+
+        <!-- Recent Vehicle Bookings -->
+        <div class="card">
+            <div class="card-header flex items-center justify-between">
+                <h3 class="font-semibold text-gray-900">การจองรถล่าสุด</h3>
+                <a asp-area="Vehicle" asp-controller="Booking" asp-action="Index" class="text-sm text-blue-600 hover:text-blue-800">ดูทั้งหมด</a>
+            </div>
+            <div class="divide-y">
+                @foreach (var item in Model.RecentVehicleBookings)
+                {
+                    <a asp-area="Vehicle" asp-controller="Booking" asp-action="Details" asp-route-id="@item.Id" class="block px-4 py-3 hover:bg-gray-50">
+                        <p class="text-sm font-medium text-gray-900 truncate">@item.Title</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-xs text-gray-500">@item.Subtitle</p>
+                            <span class="text-xs text-gray-400">@item.Date.ToString("dd/MM HH:mm")</span>
+                        </div>
+                    </a>
+                }
+                @if (!Model.RecentVehicleBookings.Any())
+                {
+                    <div class="px-4 py-6 text-center text-gray-500 text-sm">ไม่มีรายการ</div>
+                }
+            </div>
+        </div>
+
+        <!-- Recent Documents -->
+        <div class="card">
+            <div class="card-header flex items-center justify-between">
+                <h3 class="font-semibold text-gray-900">เอกสารล่าสุด</h3>
+                <a asp-area="Document" asp-controller="Tracking" asp-action="Index" class="text-sm text-blue-600 hover:text-blue-800">ดูทั้งหมด</a>
+            </div>
+            <div class="divide-y">
+                @foreach (var item in Model.RecentDocuments)
+                {
+                    <a asp-area="Document" asp-controller="@(item.Type == "incoming" ? "Incoming" : "Outgoing")" asp-action="Details" asp-route-id="@item.Id" class="block px-4 py-3 hover:bg-gray-50">
+                        <div class="flex items-center gap-2">
+                            <span class="@(item.Type == "incoming" ? "badge-success" : "badge-primary") text-xs">
+                                @(item.Type == "incoming" ? "รับ" : "ส่ง")
+                            </span>
+                            <p class="text-sm font-medium text-gray-900 truncate flex-1">@item.Title</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-1">
+                            <p class="text-xs text-gray-500">@item.Subtitle</p>
+                            <span class="text-xs text-gray-400">@item.Date.ToString("dd/MM HH:mm")</span>
+                        </div>
+                    </a>
+                }
+                @if (!Model.RecentDocuments.Any())
+                {
+                    <div class="px-4 py-6 text-center text-gray-500 text-sm">ไม่มีรายการ</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

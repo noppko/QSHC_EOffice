@@ -1,0 +1,78 @@
+@model EquipmentDto
+@{
+    ViewData["Title"] = "รายละเอียดอุปกรณ์";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a asp-action="Index" class="btn-ghost btn-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-gray-900">@Model.EquipmentName</h1>
+                <p class="text-sm text-gray-500">@Model.EquipmentCode</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-outline">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                แก้ไข
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-sm text-gray-500">รหัสอุปกรณ์</p>
+                    <p class="font-medium text-gray-900">@Model.EquipmentCode</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">ชื่ออุปกรณ์</p>
+                    <p class="font-medium text-gray-900">@Model.EquipmentName</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">ประเภท</p>
+                    <p class="font-medium text-gray-900">@Model.EquipmentTypeName</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">สถานะ</p>
+                    <span class="@(Model.IsActive ? "badge-success" : "badge-gray")">@Model.StatusName</span>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">จำนวนทั้งหมด</p>
+                    <p class="font-medium text-gray-900">@Model.TotalQuantity @Model.Unit</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">จำนวนพร้อมใช้งาน</p>
+                    <p class="font-medium text-gray-900">@Model.AvailableQuantity @Model.Unit</p>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <div class="sm:col-span-2">
+                        <p class="text-sm text-gray-500">คำอธิบาย</p>
+                        <p class="font-medium text-gray-900">@Model.Description</p>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Remarks))
+                {
+                    <div class="sm:col-span-2">
+                        <p class="text-sm text-gray-500">หมายเหตุ</p>
+                        <p class="font-medium text-gray-900">@Model.Remarks</p>
+                    </div>
+                }
+                <div>
+                    <p class="text-sm text-gray-500">วันที่สร้าง</p>
+                    <p class="font-medium text-gray-900">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

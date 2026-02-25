@@ -1,0 +1,147 @@
+@model DocumentIndexViewModel
+@{
+    ViewData["Title"] = "หนังสือรับเข้า";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">หนังสือรับเข้า</h1>
+            <p class="mt-1 text-sm text-gray-500">ทะเบียนหนังสือรับเข้าทั้งหมด</p>
+        </div>
+        <div class="mt-4 md:mt-0">
+            <a asp-action="Create" class="btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                ลงทะเบียนรับ
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-blue-50 rounded-lg p-4">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <p class="text-sm text-gray-500">ทั้งหมด</p>
+                    <p class="text-xl font-bold text-gray-900">@Model.Documents.Count</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+        <div class="card-body">
+            <form method="get" class="grid grid-cols-1 md:grid-cols-6 gap-4">
+                <div>
+                    <label class="form-label">ค้นหา</label>
+                    <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-input" placeholder="เลขที่, เรื่อง...">
+                </div>
+                <div>
+                    <label class="form-label">ประเภท</label>
+                    <select name="documentTypeId" asp-items="Model.DocumentTypes" class="form-select">
+                        <option value="">-- ทั้งหมด --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">ความเร่งด่วน</label>
+                    <select name="priorityId" asp-items="Model.Priorities" class="form-select">
+                        <option value="">-- ทั้งหมด --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">จากวันที่</label>
+                    <input type="date" name="dateFrom" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" class="form-input">
+                </div>
+                <div>
+                    <label class="form-label">ถึงวันที่</label>
+                    <input type="date" name="dateTo" value="@Model.DateTo?.ToString("yyyy-MM-dd")" class="form-input">
+                </div>
+                <div class="flex items-end space-x-2">
+                    <button type="submit" class="btn-primary">ค้นหา</button>
+                    <a asp-action="Index" class="btn-outline">ล้าง</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="card">
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>เลขรับ</th>
+                        <th>เลขที่หนังสือ</th>
+                        <th>เรื่อง</th>
+                        <th>จาก</th>
+                        <th>วันที่</th>
+                        <th>ความเร่งด่วน</th>
+                        <th>สถานะ</th>
+                        <th>ไฟล์</th>
+                        <th class="text-right">การจัดการ</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach (var doc in Model.Documents)
+                    {
+                        <tr>
+                            <td class="font-medium text-gray-900">@doc.DocumentNumber</td>
+                            <td>@doc.ReferenceNumber</td>
+                            <td class="max-w-xs truncate" title="@doc.Subject">@doc.Subject</td>
+                            <td>@doc.FromOrganization</td>
+                            <td>@doc.DocumentDate.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @{
+                                    var priorityClass = doc.PriorityName switch
+                                    {
+                                        "ด่วนที่สุด" => "badge-danger",
+                                        "ด่วนมาก" => "badge-warning",
+                                        "ด่วน" => "badge-primary",
+                                        _ => "badge-gray"
+                                    };
+                                }
+                                <span class="@priorityClass">@doc.PriorityName</span>
+                            </td>
+                            <td>
+                                <span class="badge-primary">@doc.StatusName</span>
+                            </td>
+                            <td>
+                                @if (doc.AttachmentCount > 0)
+                                {
+                                    <span class="text-blue-600">
+                                        <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                                        </svg>
+                                        @doc.AttachmentCount
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-right space-x-2">
+                                <a asp-action="Details" asp-route-id="@doc.Id" class="text-blue-600 hover:text-blue-800">ดู</a>
+                                <a asp-action="Edit" asp-route-id="@doc.Id" class="text-yellow-600 hover:text-yellow-800">แก้ไข</a>
+                                <a asp-action="Route" asp-route-id="@doc.Id" class="text-green-600 hover:text-green-800">ส่งต่อ</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Documents.Any())
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-gray-500 py-8">
+                                ไม่พบรายการเอกสาร
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

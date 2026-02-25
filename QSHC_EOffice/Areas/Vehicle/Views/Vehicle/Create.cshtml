@@ -1,0 +1,120 @@
+@model QSHC_EOffice.Application.DTOs.Vehicle.VehicleFormViewModel
+@{
+    ViewData["Title"] = "เพิ่มยานพาหนะ";
+}
+
+<div class="page-header">
+    <nav class="breadcrumb mb-4">
+        <a asp-action="Index" class="breadcrumb-item">ยานพาหนะ</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="text-gray-900">เพิ่มใหม่</span>
+    </nav>
+    <h1 class="page-title">เพิ่มยานพาหนะ</h1>
+</div>
+
+<div class="max-w-2xl">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">ข้อมูลยานพาหนะ</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.LicensePlate" class="form-label form-label-required">ทะเบียนรถ</label>
+                        <input asp-for="CreateDto!.LicensePlate" class="form-input" placeholder="เช่น กข 1234" />
+                        <span asp-validation-for="CreateDto!.LicensePlate" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.VehicleTypeId" class="form-label form-label-required">ประเภท</label>
+                        <select asp-for="CreateDto!.VehicleTypeId" asp-items="Model.VehicleTypes" class="form-select">
+                            <option value="">-- เลือกประเภท --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.VehicleTypeId" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Brand" class="form-label form-label-required">ยี่ห้อ</label>
+                        <input asp-for="CreateDto!.Brand" class="form-input" placeholder="เช่น Toyota" />
+                        <span asp-validation-for="CreateDto!.Brand" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Model" class="form-label form-label-required">รุ่น</label>
+                        <input asp-for="CreateDto!.Model" class="form-input" placeholder="เช่น Camry" />
+                        <span asp-validation-for="CreateDto!.Model" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Color" class="form-label">สี</label>
+                        <input asp-for="CreateDto!.Color" class="form-input" placeholder="สีรถ" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.Year" class="form-label">ปีรถ</label>
+                        <input asp-for="CreateDto!.Year" type="number" class="form-input" min="1990" max="@DateTime.Now.Year" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.SeatCapacity" class="form-label form-label-required">จำนวนที่นั่ง</label>
+                        <input asp-for="CreateDto!.SeatCapacity" type="number" class="form-input" min="1" />
+                        <span asp-validation-for="CreateDto!.SeatCapacity" class="form-error"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.FuelTypeId" class="form-label form-label-required">ประเภทเชื้อเพลิง</label>
+                        <select asp-for="CreateDto!.FuelTypeId" asp-items="Model.FuelTypes" class="form-select">
+                            <option value="">-- เลือก --</option>
+                        </select>
+                        <span asp-validation-for="CreateDto!.FuelTypeId" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.CurrentMileage" class="form-label">เลขไมล์ปัจจุบัน</label>
+                        <input asp-for="CreateDto!.CurrentMileage" type="number" class="form-input" min="0" step="0.01" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.RegistrationExpiryDate" class="form-label">วันหมดอายุทะเบียน</label>
+                        <input asp-for="CreateDto!.RegistrationExpiryDate" type="date" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CreateDto!.InsuranceExpiryDate" class="form-label">วันหมดอายุประกัน</label>
+                        <input asp-for="CreateDto!.InsuranceExpiryDate" type="date" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.StatusId" class="form-label form-label-required">สถานะ</label>
+                    <select asp-for="CreateDto!.StatusId" asp-items="Model.Statuses" class="form-select">
+                        <option value="">-- เลือกสถานะ --</option>
+                    </select>
+                    <span asp-validation-for="CreateDto!.StatusId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CreateDto!.Remarks" class="form-label">หมายเหตุ</label>
+                    <textarea asp-for="CreateDto!.Remarks" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn-primary">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        บันทึก
+                    </button>
+                    <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

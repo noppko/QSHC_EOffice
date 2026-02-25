@@ -1,0 +1,210 @@
+@model RoomLayoutFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "แก้ไขรูปแบบการจัดห้อง" : "เพิ่มรูปแบบการจัดห้อง";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex items-center gap-3">
+        <a asp-action="Index" class="btn-ghost btn-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </a>
+        <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-900">@ViewData["Title"]</h1>
+            <p class="text-sm text-gray-500">@(Model.IsEdit ? "แก้ไขข้อมูลรูปแบบการจัดห้อง" : "เพิ่มรูปแบบการจัดห้องใหม่")</p>
+        </div>
+    </div>
+
+    <form asp-action="@(Model.IsEdit ? "Edit" : "Create")" method="post">
+        @if (Model.IsEdit && Model.UpdateDto != null)
+        {
+            <input type="hidden" asp-for="UpdateDto.Id" />
+        }
+        <input type="hidden" asp-for="IsEdit" />
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-lg font-semibold">ข้อมูลรูปแบบ</h2>
+            </div>
+            <div class="card-body space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label required">รหัสรูปแบบ</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="UpdateDto.LayoutCode" class="form-input" placeholder="เช่น THEATER, CLASSROOM" />
+                            <span asp-validation-for="UpdateDto.LayoutCode" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input type="text" asp-for="CreateDto.LayoutCode" class="form-input" placeholder="เช่น THEATER, CLASSROOM" />
+                            <span asp-validation-for="CreateDto.LayoutCode" class="form-error"></span>
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label required">ชื่อรูปแบบ (ไทย)</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="UpdateDto.LayoutName" class="form-input" placeholder="เช่น แบบโรงละคร" />
+                            <span asp-validation-for="UpdateDto.LayoutName" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input type="text" asp-for="CreateDto.LayoutName" class="form-input" placeholder="เช่น แบบโรงละคร" />
+                            <span asp-validation-for="CreateDto.LayoutName" class="form-error"></span>
+                        }
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label">ชื่อรูปแบบ (อังกฤษ)</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="UpdateDto.LayoutNameEN" class="form-input" placeholder="เช่น Theater Style" />
+                        }
+                        else
+                        {
+                            <input type="text" asp-for="CreateDto.LayoutNameEN" class="form-input" placeholder="เช่น Theater Style" />
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label required">ความจุ (%)</label>
+                        <p class="text-xs text-gray-500 mb-1">เมื่อเทียบกับความจุสูงสุดของห้อง</p>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="number" asp-for="UpdateDto.CapacityPercentage" class="form-input" min="1" max="100" />
+                            <span asp-validation-for="UpdateDto.CapacityPercentage" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input type="number" asp-for="CreateDto.CapacityPercentage" class="form-input" min="1" max="100" />
+                            <span asp-validation-for="CreateDto.CapacityPercentage" class="form-error"></span>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">คำอธิบาย</label>
+                    @if (Model.IsEdit)
+                    {
+                        <textarea asp-for="UpdateDto.Description" class="form-input" rows="3" placeholder="อธิบายลักษณะการจัดห้อง"></textarea>
+                    }
+                    else
+                    {
+                        <textarea asp-for="CreateDto.Description" class="form-input" rows="3" placeholder="อธิบายลักษณะการจัดห้อง"></textarea>
+                    }
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label">ไอคอน (URL หรือ path)</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="UpdateDto.IconPath" class="form-input" placeholder="/images/layouts/theater.svg" />
+                        }
+                        else
+                        {
+                            <input type="text" asp-for="CreateDto.IconPath" class="form-input" placeholder="/images/layouts/theater.svg" />
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label">รูปภาพตัวอย่าง (URL หรือ path)</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="UpdateDto.ImagePath" class="form-input" placeholder="/images/layouts/theater-example.jpg" />
+                        }
+                        else
+                        {
+                            <input type="text" asp-for="CreateDto.ImagePath" class="form-input" placeholder="/images/layouts/theater-example.jpg" />
+                        }
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="form-label">ลำดับการแสดงผล</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input type="number" asp-for="UpdateDto.DisplayOrder" class="form-input" min="0" />
+                        }
+                        else
+                        {
+                            <input type="number" asp-for="CreateDto.DisplayOrder" class="form-input" min="0" />
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">หมายเหตุ</label>
+                    @if (Model.IsEdit)
+                    {
+                        <textarea asp-for="UpdateDto.Remarks" class="form-input" rows="2"></textarea>
+                    }
+                    else
+                    {
+                        <textarea asp-for="CreateDto.Remarks" class="form-input" rows="2"></textarea>
+                    }
+                </div>
+
+                @if (Model.IsEdit)
+                {
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" asp-for="UpdateDto.IsActive" class="form-checkbox" />
+                        <label asp-for="UpdateDto.IsActive" class="text-sm text-gray-700">ใช้งาน</label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Common Layout Examples Info -->
+        <div class="card bg-blue-50 border-blue-200">
+            <div class="card-body">
+                <h3 class="font-semibold text-blue-900 mb-3">ตัวอย่างรูปแบบที่นิยม</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>Theater (100%)</strong> - นั่งหันหน้าเวที</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>Classroom (60%)</strong> - โต๊ะเรียงแถว</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>U-Shape (40%)</strong> - โต๊ะรูปตัว U</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>Boardroom (30%)</strong> - โต๊ะประชุมกลาง</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>Banquet (50%)</strong> - โต๊ะกลมจัดเลี้ยง</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-blue-800"><strong>Hollow Square (35%)</strong> - โต๊ะเป็นสี่เหลี่ยม</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-end gap-3 mt-6">
+            <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+            <button type="submit" class="btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                @(Model.IsEdit ? "บันทึกการแก้ไข" : "เพิ่มรูปแบบ")
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,286 @@
+@model RoomFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "แก้ไขห้องประชุม" : "เพิ่มห้องประชุม";
+}
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="flex items-center gap-3">
+        <a asp-action="Index" class="btn-ghost btn-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </a>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">@ViewData["Title"]</h1>
+            <p class="mt-1 text-sm text-gray-500">@(Model.IsEdit ? "แก้ไขข้อมูลห้องประชุม" : "กรอกข้อมูลห้องประชุมใหม่")</p>
+        </div>
+    </div>
+
+    <form asp-action="@(Model.IsEdit ? "Edit" : "Create")" method="post">
+        @if (Model.IsEdit && Model.UpdateDto != null)
+        {
+            <input type="hidden" asp-for="UpdateDto.Id" />
+        }
+        <input type="hidden" asp-for="IsEdit" />
+
+        <!-- Basic Information -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-lg font-semibold">ข้อมูลพื้นฐาน</h2>
+            </div>
+            <div class="card-body space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="form-label required">รหัสห้อง</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input asp-for="UpdateDto.RoomCode" class="form-input" placeholder="เช่น MR-001">
+                            <span asp-validation-for="UpdateDto.RoomCode" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input asp-for="CreateDto.RoomCode" class="form-input" placeholder="เช่น MR-001">
+                            <span asp-validation-for="CreateDto.RoomCode" class="form-error"></span>
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label required">ชื่อห้อง</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input asp-for="UpdateDto.RoomName" class="form-input" placeholder="เช่น ห้องประชุมใหญ่">
+                            <span asp-validation-for="UpdateDto.RoomName" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input asp-for="CreateDto.RoomName" class="form-input" placeholder="เช่น ห้องประชุมใหญ่">
+                            <span asp-validation-for="CreateDto.RoomName" class="form-error"></span>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">คำอธิบาย</label>
+                    @if (Model.IsEdit)
+                    {
+                        <textarea asp-for="UpdateDto.Description" class="form-textarea" rows="3"></textarea>
+                    }
+                    else
+                    {
+                        <textarea asp-for="CreateDto.Description" class="form-textarea" rows="3"></textarea>
+                    }
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="form-label">อาคาร</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input asp-for="UpdateDto.Building" class="form-input">
+                        }
+                        else
+                        {
+                            <input asp-for="CreateDto.Building" class="form-input">
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label">ชั้น</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input asp-for="UpdateDto.Floor" class="form-input">
+                        }
+                        else
+                        {
+                            <input asp-for="CreateDto.Floor" class="form-input">
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label required">ความจุ (คน)</label>
+                        @if (Model.IsEdit)
+                        {
+                            <input asp-for="UpdateDto.Capacity" type="number" class="form-input" min="1">
+                            <span asp-validation-for="UpdateDto.Capacity" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <input asp-for="CreateDto.Capacity" type="number" class="form-input" min="1">
+                            <span asp-validation-for="CreateDto.Capacity" class="form-error"></span>
+                        }
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="form-label required">ประเภทห้อง</label>
+                        @if (Model.IsEdit)
+                        {
+                            <select asp-for="UpdateDto.RoomTypeId" asp-items="Model.RoomTypes" class="form-select">
+                                <option value="">-- เลือก --</option>
+                            </select>
+                            <span asp-validation-for="UpdateDto.RoomTypeId" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <select asp-for="CreateDto.RoomTypeId" asp-items="Model.RoomTypes" class="form-select">
+                                <option value="">-- เลือก --</option>
+                            </select>
+                            <span asp-validation-for="CreateDto.RoomTypeId" class="form-error"></span>
+                        }
+                    </div>
+                    <div>
+                        <label class="form-label required">สถานะ</label>
+                        @if (Model.IsEdit)
+                        {
+                            <select asp-for="UpdateDto.StatusId" asp-items="Model.Statuses" class="form-select">
+                                <option value="">-- เลือก --</option>
+                            </select>
+                            <span asp-validation-for="UpdateDto.StatusId" class="form-error"></span>
+                        }
+                        else
+                        {
+                            <select asp-for="CreateDto.StatusId" asp-items="Model.Statuses" class="form-select">
+                                <option value="">-- เลือก --</option>
+                            </select>
+                            <span asp-validation-for="CreateDto.StatusId" class="form-error"></span>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">หมายเหตุ</label>
+                    @if (Model.IsEdit)
+                    {
+                        <textarea asp-for="UpdateDto.Remarks" class="form-textarea" rows="2"></textarea>
+                    }
+                    else
+                    {
+                        <textarea asp-for="CreateDto.Remarks" class="form-textarea" rows="2"></textarea>
+                    }
+                </div>
+
+                @if (Model.IsEdit)
+                {
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" asp-for="UpdateDto.IsActive" class="form-checkbox" />
+                        <label asp-for="UpdateDto.IsActive" class="text-sm text-gray-700">ใช้งาน</label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Room Layouts -->
+        <div class="card mt-6">
+            <div class="card-header">
+                <h2 class="text-lg font-semibold">รูปแบบการจัดห้องที่รองรับ</h2>
+                <p class="text-sm text-gray-500">เลือกรูปแบบการจัดห้องที่ห้องนี้รองรับ</p>
+            </div>
+            <div class="card-body">
+                @if (Model.AvailableLayouts.Any())
+                {
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        @for (var i = 0; i < Model.AvailableLayouts.Count; i++)
+                        {
+                            var layout = Model.AvailableLayouts[i];
+                            var inputName = Model.IsEdit ? "UpdateDto.SupportedLayoutIds" : "CreateDto.SupportedLayoutIds";
+                            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl hover:border-pink-300 hover:bg-pink-50 transition-colors cursor-pointer">
+                                <input type="checkbox" 
+                                       name="@inputName" 
+                                       value="@layout.Id" 
+                                       class="form-checkbox"
+                                       @(layout.IsSelected ? "checked" : "") />
+                                <div class="flex items-center gap-3 flex-1">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-pink-100 to-rose-100 rounded-lg flex items-center justify-center">
+                                        @if (!string.IsNullOrEmpty(layout.IconPath))
+                                        {
+                                            <img src="@layout.IconPath" alt="@layout.LayoutName" class="w-6 h-6" />
+                                        }
+                                        else
+                                        {
+                                            <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"/>
+                                            </svg>
+                                        }
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">@layout.LayoutName</p>
+                                        <p class="text-xs text-gray-500">@layout.CapacityPercentage% ความจุ</p>
+                                    </div>
+                                </div>
+                            </label>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-8 text-gray-500">
+                        <p>ยังไม่มีรูปแบบการจัดห้อง</p>
+                        <a asp-controller="RoomLayout" asp-action="Create" class="text-pink-600 hover:underline">เพิ่มรูปแบบ</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Room Equipments -->
+        <div class="card mt-6">
+            <div class="card-header">
+                <h2 class="text-lg font-semibold">อุปกรณ์ประจำห้อง</h2>
+                <p class="text-sm text-gray-500">เลือกอุปกรณ์ที่มีประจำห้องและระบุจำนวน</p>
+            </div>
+            <div class="card-body">
+                @if (Model.AvailableEquipments.Any())
+                {
+                    <div class="space-y-3">
+                        @for (var i = 0; i < Model.AvailableEquipments.Count; i++)
+                        {
+                            var eq = Model.AvailableEquipments[i];
+                            var prefix = Model.IsEdit ? $"UpdateDto.Equipments[{i}]" : $"CreateDto.Equipments[{i}]";
+                            <div class="flex items-center gap-4 p-4 border border-gray-200 rounded-xl hover:border-cyan-300 hover:bg-cyan-50 transition-colors">
+                                <div class="w-10 h-10 bg-gradient-to-br from-cyan-100 to-teal-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium text-gray-900">@eq.EquipmentName</p>
+                                    <p class="text-xs text-gray-500">@eq.EquipmentCode ? @eq.EquipmentTypeName</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="hidden" name="@(prefix).EquipmentId" value="@eq.Id" />
+                                    <input type="number" 
+                                           name="@(prefix).Quantity" 
+                                           value="@(eq.IsSelected ? eq.RequestedQuantity : 0)" 
+                                           min="0"
+                                           max="@eq.AvailableQuantity"
+                                           class="form-input w-20 text-center" 
+                                           placeholder="0" />
+                                    <span class="text-sm text-gray-500">@eq.Unit</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-8 text-gray-500">
+                        <p>ยังไม่มีอุปกรณ์</p>
+                        <a asp-controller="Equipment" asp-action="Create" class="text-cyan-600 hover:underline">เพิ่มอุปกรณ์</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-end gap-3 mt-6">
+            <a asp-action="Index" class="btn-outline">ยกเลิก</a>
+            <button type="submit" class="btn-primary">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                @(Model.IsEdit ? "บันทึกการแก้ไข" : "บันทึก")
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
